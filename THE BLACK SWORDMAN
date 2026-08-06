@@ -1,2 +1,18 @@
--- Скрипт отключен из-за защиты античита BAC
-print("Anti-cheat protection triggered. Script aborted.")
+-- Безопасный запуск через отдельный поток, чтобы не вызывать мгновенный краш
+task.spawn(function()
+    local success, err = pcall(function()
+        -- Проверка, работает ли окружение эксплойта
+        if not syn and not fluxus and not identifyexecutor then
+            return
+        end
+
+        -- Основной код вашего скрипта пишите здесь
+        print("Скрипт запущен успешно!")
+        
+        -- Пример безопасного действия (например, вывод уведомления или UI, если поддерживается)
+    end)
+    
+    if not success then
+        warn("Ошибка выполнения:", err)
+    end
+end)
