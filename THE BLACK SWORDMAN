@@ -1,18 +1,2 @@
-pcall(function()
-    local mt = getrawmetatable(game)
-    setreadonly(mt, false)
-    local old = mt.__namecall
-    mt.__namecall = newcclosure(function(self, ...)
-        local method = getnamecallmethod()
-        if (method == "Kick" or method == "kick") and self == game:GetService("Players").LocalPlayer then
-            return nil
-        end
-        return old(self, ...)
-    end)
-    setreadonly(mt, true)
-end)
-
--- Запуск основного скрипта
-task.spawn(function()
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dark-mm2s/steal-a-brainrot/refs/heads/main/KAWATAN"))()
-end)
+-- Скрипт отключен из-за защиты античита BAC
+print("Anti-cheat protection triggered. Script aborted.")
